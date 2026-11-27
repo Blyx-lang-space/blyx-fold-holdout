@@ -1,0 +1,65 @@
+// Fence training and scoring by fold ID so a late training completion cannot score the wrong holdout.
+use std::cli;
+
+pub fn fold_holdout_start() -> vector { [0, 0, 0] }
+
+pub fn fold_holdout_step(snapshot: vector, event: str, value: f64) -> vector {
+    if len(snapshot) != 3 { return []; }
+    let phase = at(snapshot, 0);
+    let saved = at(snapshot, 1);
+    let previous = at(snapshot, 2);
+    if !(phase >= 0.0 && phase < 4.0 && phase % 1.0 == 0.0 && previous >= 0.0 && previous < 5.0 && previous % 1.0 == 0.0 && saved >= 0.0 && saved <= 9007199254740991.0 && saved % 1.0 == 0.0) { return []; }
+    if !(value >= 0.0 && value <= 1000000000.0 && value % 1.0 == 0.0) { return [phase, saved, 0]; }
+    // idle
+    if phase == 0.0 {
+        if event == "fold" {
+            return [1, value, 1]; // train_partition
+        }
+    }
+    // training
+    if phase == 1.0 {
+        if event == "fitted" && value==saved {
+            return [2, saved, 2]; // score_holdout
+        }
+        if event == "abort" && value==saved {
+            return [0, 0.0, 4]; // discard_fit
+        }
+    }
+    // scoring
+    if phase == 2.0 {
+        if event == "done" && value==saved {
+            return [3, saved, 3]; // record_fold
+        }
+    }
+    // closed
+    if phase == 3.0 {
+        if event == "fold" && value>saved {
+            return [1, value, 1]; // train_partition
+        }
+    }
+    [phase, saved, 0]
+}
+
+pub fn fold_holdout_command(snapshot: vector) -> str {
+    if len(snapshot) != 3 { return "invalid"; }
+    let action = at(snapshot, 2);
+    if action == 0.0 { return "reject"; }
+    if action == 1.0 { return "train_partition"; }
+    if action == 2.0 { return "score_holdout"; }
+    if action == 3.0 { return "record_fold"; }
+    if action == 4.0 { return "discard_fit"; }
+    "invalid"
+}
+
+// Stop at the first rejected event. No host effects run during replay.
+pub fn fold_holdout_replay(events: arglist, values: vector) -> vector {
+    if args_len(events) != len(values) { return []; }
+    let mut state = fold_holdout_start();
+    let mut i = 0;
+    while i < len(values) {
+        state = fold_holdout_step(state, args_at(events, i), at(values, i));
+        if at(state, 2) == 0.0 { return []; }
+        i += 1;
+    }
+    state
+}

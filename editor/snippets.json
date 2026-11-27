@@ -1,0 +1,27 @@
+{
+  "fold_holdout_start": {
+    "prefix": "fold_holdout_start",
+    "body": "fold_holdout_start()",
+    "description": "Fold Holdout \u00b7 Fence training and scoring by fold ID so a late training completion cannot score the wrong holdout."
+  },
+  "fold_holdout_step": {
+    "prefix": "fold_holdout_step",
+    "body": "fold_holdout_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Fold Holdout \u00b7 Fence training and scoring by fold ID so a late training completion cannot score the wrong holdout."
+  },
+  "fold_holdout_command": {
+    "prefix": "fold_holdout_command",
+    "body": "fold_holdout_command(${1:snapshot})",
+    "description": "Fold Holdout \u00b7 Fence training and scoring by fold ID so a late training completion cannot score the wrong holdout."
+  },
+  "fold_holdout_replay": {
+    "prefix": "fold_holdout_replay",
+    "body": "fold_holdout_replay(${1:events}, ${2:values})",
+    "description": "Fold Holdout \u00b7 Fence training and scoring by fold ID so a late training completion cannot score the wrong holdout."
+  },
+  "Import fold_holdout": {
+    "prefix": "use_fold_holdout",
+    "body": "use vendor::fold_holdout::fold_holdout;",
+    "description": "Import the installed Fold Holdout module"
+  }
+}

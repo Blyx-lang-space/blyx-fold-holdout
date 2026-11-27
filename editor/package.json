@@ -1,0 +1,28 @@
+{
+  "name": "blyx-fold-holdout",
+  "displayName": "Fold Holdout for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Fence training and scoring by fold ID so a late training completion cannot score the wrong holdout.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/fold_holdout.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-fold-holdout.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}
