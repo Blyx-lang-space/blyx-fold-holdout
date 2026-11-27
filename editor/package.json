@@ -2,7 +2,7 @@
   "name": "blyx-fold-holdout",
   "displayName": "Fold Holdout for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Fence training and scoring by fold ID so a late training completion cannot score the wrong holdout.",
   "license": "MIT",
   "engines": {

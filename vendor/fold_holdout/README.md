@@ -2,7 +2,9 @@
 
 Fence training and scoring by fold ID so a late training completion cannot score the wrong holdout.
 
-Machine learning and evaluation · framework · 0.1.1
+Machine learning and evaluation · framework · 0.1.2
+
+Framework bird: Eurasian nuthatch.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- fold 1 fitted 1 done 1 fold 2
 ## Try the published project
 
 ```sh
-nest demo fold_holdout@0.1.1
+nest demo fold_holdout@0.1.2
 blyxc native-run fold_holdout-demo/main.blyx
 ```
 
-Install with `nest add fold_holdout@0.1.1` and import `vendor::fold_holdout::fold_holdout`.
+Install with `nest add fold_holdout@0.1.2` and import `vendor::fold_holdout::fold_holdout`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
