@@ -8,6 +8,9 @@ Machine learning and evaluation · framework · 0.1.2
 
 Framework bird: Eurasian nuthatch.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-fold-holdout](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-fold-holdout.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-fold-holdout)
+
 ## Drive the workflow
 
 Start with `fold_holdout_start()`. For each event call `fold_holdout_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `fold_holdout_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
