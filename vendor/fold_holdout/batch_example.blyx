@@ -1,0 +1,13 @@
+use std::cli;
+use fold_holdout;
+use batch;
+
+fn main() {
+    let first = fold_holdout_replay_chunk(fold_holdout_start(), args_push(args_push(args_new(), "fold"), "unrecognized"), [1.0, 0]);
+    let checkpoint = fold_holdout_resume(first);
+    let tail = fold_holdout_replay_chunk(checkpoint, args_push(args_push(args_push(args_new(), "fitted"), "done"), "fold"), [1.0, 1.0, 2.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(fold_holdout_command(checkpoint));
+    println!(fold_holdout_command(fold_holdout_resume(tail)));
+}
