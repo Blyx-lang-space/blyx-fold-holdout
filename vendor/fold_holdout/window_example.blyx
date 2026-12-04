@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use fold_holdout;
+
+fn main() {
+    let initial = fold_holdout_cursor();
+    let first = fold_holdout_replay_window(initial, 0, args_push(args_new(), "fold"), [1.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_new(), "fold"), "fitted"), "done"), "fold");
+    let values = [1.0, 1.0, 1.0, 2.0];
+    let finished = fold_holdout_replay_window(first, 0, remaining, values);
+    let repeated = fold_holdout_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(fold_holdout_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
